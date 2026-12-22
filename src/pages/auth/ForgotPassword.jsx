@@ -4,7 +4,8 @@ import { sdk } from '@/services/sdk';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
-import ApperIcon from '@/components/ApperIcon';
+import * as Lucide from 'lucide-react';
+const Icon = ({ name, className, ...props }) => { const C = Lucide[name] || Lucide.Circle; return <C className={className} aria-hidden={props['aria-label'] ? undefined : true} {...props} />; };
 import ProviderAuthPage from './ProviderAuthPage';
 import AuthLayout from './AuthLayout';
 
@@ -52,7 +53,7 @@ function HeadlessForgotPassword() {
       <AuthLayout title="Check your email" icon="Mail">
         <div className="rounded-xl border bg-muted/30 p-5 text-center space-y-4">
           <div className="size-12 rounded-full bg-success/10 flex items-center justify-center mx-auto">
-            <ApperIcon name="CheckCircle" size={24} className="text-success" />
+            <Icon name="CheckCircle" size={24} className="text-success" />
           </div>
           <p className="text-sm text-foreground">
             If an account exists for <strong>{email}</strong>, you'll receive a password reset link shortly.
