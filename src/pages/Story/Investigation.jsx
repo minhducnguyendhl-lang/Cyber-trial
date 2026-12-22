@@ -32,11 +32,12 @@ export default function Investigation() {
     ? null
     : tasks.find(item => item.clue_index_c === task.prerequisite_clue_c)?.hotspot_c || 'vật chứng trước đó';
   const task = selected == null ? null : tasks[selected];
-  return <main className="mx-auto max-w-6xl space-y-5 px-4 py-5 sm:px-8 sm:py-8">
+  const isChapter1 = save.active_c === 0;
+  return <main className={`mx-auto max-w-6xl space-y-5 px-4 py-5 sm:px-8 sm:py-8 ${isChapter1 ? 'dr-theme dr-investigation' : ''}`}>
     <header className="flex flex-wrap items-end justify-between gap-3 border-b border-border pb-4">
       <div><p className="dr-kicker">VỤ {chapter.number_c} · KHÁM NGHIỆM HIỆN TRƯỜNG</p><h1 className="mt-2 font-heading text-3xl font-bold sm:text-4xl">{chapter.title_c}</h1><p className="mt-2 max-w-2xl text-sm text-muted-foreground">Khám phá các điểm nóng, kiểm tra bản gốc và giữ lại những gì chứng cứ thực sự cho phép kết luận.</p><div className="mt-2 flex flex-wrap gap-2"><span className="dr-truth-tag">Point & Click</span><span className="dr-truth-tag">Truth Bullets</span></div></div>
       <div className="flex items-center gap-2">
-        <Button variant="outline" onClick={() => navigate('/play')} className="h-10 border-border px-3 text-xs font-semibold"><Icon name="MessageSquareText" className="mr-2 h-4 w-4"/>{t('Xem lại thoại', 'Review story')}</Button>
+        {isChapter1 && <Button variant="outline" onClick={() => navigate('/play')} className="h-10 border-border px-3 text-xs font-semibold"><Icon name="MessageSquareText" className="mr-2 h-4 w-4"/>{t('Xem lại thoại', 'Review story')}</Button>}
         <p className="font-mono text-sm">{complete.length}/{tasks.length} · {t('chứng cứ', 'evidence')}</p>
       </div>
     </header>
@@ -58,7 +59,7 @@ export default function Investigation() {
       const prerequisite = lockedBy(item);
       const locked = Boolean(prerequisite);
       return <button key={item.clue_index_c} type="button" onClick={() => setSelected(index)} disabled={complete.includes(index) || locked}
-        className={`game-focus flex min-h-16 items-center gap-3 border p-3 text-left text-sm ${complete.includes(index) ? 'border-success/50 bg-success-muted' : 'border-border bg-card hover:bg-secondary'}`}>
+        className={`game-focus flex min-h-16 items-center gap-3 border p-3 text-left text-sm ${isChapter1 ? 'dr-bullet-frame' : ''} ${complete.includes(index) ? 'border-success/50 bg-success-muted' : 'border-border bg-card hover:bg-secondary'}`}>
         <span className="font-mono text-primary">{complete.includes(index) ? '✓' : locked ? '🔒' : `0${index + 1}`}</span><span className="min-w-0 flex-1"><b className="block">{item.hotspot_c}</b><span className="text-xs text-muted-foreground">{locked ? `Khóa · cần ${prerequisite}` : item.required_c ? 'Bắt buộc' : 'Chứng cứ độc lập bổ sung'}</span></span><Icon name={complete.includes(index) ? 'Check' : locked ? 'Lock' : 'Search'} className="h-4 w-4 shrink-0"/>
       </button>;
     })}</div>
