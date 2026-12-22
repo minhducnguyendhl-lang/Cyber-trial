@@ -159,6 +159,21 @@ export function GameProvider({ children }) {
         sessions_c: { ...s.sessions_c, [s.active_c]: { scene_c: index, clues_c: s.clues_c, viewed_c: viewed, investigation_c: s.investigation_c } } };
     });
   }
+  function skipToInvestigation() {
+    const chapterRef = CHAPTERS[save.active_c] || CHAPTERS[0];
+    const count = Math.max(1, scenesFor(chapterRef).length);
+    const dest = count - 1;
+    setSave(s => {
+      const chapter = CHAPTERS[s.active_c] || CHAPTERS[0];
+      const total = Math.max(1, scenesFor(chapter).length);
+      const end = total - 1;
+      const range = Array.from({ length: Math.max(0, end - s.scene_c + 1) }, (_, i) => s.scene_c + i);
+      const viewed = [...new Set([...s.viewed_c, ...range, end])];
+      return { ...s, scene_c: end, viewed_c: viewed, has_session_c: true,
+        sessions_c: { ...s.sessions_c, [s.active_c]: { scene_c: end, clues_c: s.clues_c, viewed_c: viewed, investigation_c: s.investigation_c } } };
+    });
+    return dest;
+  }
   function completeInvestigation(index) {
     if (!Number.isInteger(index) || index < 0 || index >= 5) return;
     setSave(s => {
@@ -189,7 +204,7 @@ export function GameProvider({ children }) {
   const chapter = CHAPTERS[save.active_c] || CHAPTERS[0];
   return <GameContext.Provider value={{
     save, chapter, t, english, settingsOpen, setSettingsOpen, setSettings,
-     startChapter, replayChapter, setScene, completeInvestigation, finishChapter, reset, sound,
+     startChapter, replayChapter, setScene, skipToInvestigation, completeInvestigation, finishChapter, reset, sound,
      totalCompleted: Object.keys(save.completed_c).length
   }}>{children}</GameContext.Provider>;
 }
