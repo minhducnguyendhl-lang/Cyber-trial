@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import ApperIcon from '@/components/ApperIcon';
+import * as Lucide from 'lucide-react';
+const Icon = ({ name, className, ...props }) => { const C = Lucide[name] || Lucide.Circle; return <C className={className} aria-hidden={props['aria-label'] ? undefined : true} {...props} />; };
 import { Button } from '@/components/ui/button';
 
 function EvidenceViewer({ task, onComplete }) {
@@ -7,7 +8,7 @@ function EvidenceViewer({ task, onComplete }) {
     <p className="mb-2 font-heading text-lg font-bold text-primary">{task.type_c === 'confront' ? 'Lời thừa nhận được ghi lại' : 'Dữ liệu đã trích xuất'}</p>
     <p className="text-sm leading-relaxed">{task.artifact_c}</p>
     <div className="mt-3 space-y-1 border-l-2 border-primary pl-3 text-sm">{task.dialogue_after_c?.map((line, index) => <p key={index}>{line}</p>)}</div>
-    <Button onClick={onComplete} className="mt-4 min-h-11 w-full font-bold">Lưu manh mối · {task.clue_c[0]}<ApperIcon name="Pin" className="ml-2 h-4 w-4"/></Button>
+    <Button onClick={onComplete} className="mt-4 min-h-11 w-full font-bold">Lưu manh mối · {task.clue_c[0]}<Icon name="Pin" className="ml-2 h-4 w-4"/></Button>
   </div>;
 }
 
@@ -33,7 +34,7 @@ function InspectFrame({ task, renderSegments }) {
   if (frame === 'call') return <div className="mx-auto max-w-md rounded-[2rem] border-[8px] border-foreground/80 bg-background p-4 shadow-lg">
     <div className="mb-4 border-b border-border pb-3 text-center"><p className="text-xs uppercase tracking-widest text-muted-foreground">Nhật ký cuộc gọi</p><p className="mt-2 text-lg font-bold">{header.caller_c}</p><p className="text-sm text-muted-foreground">Đến · {header.duration_c}</p></div>
     <div className="rounded-xl border border-border bg-muted/30 p-4"><p className="mb-2 text-xs font-bold text-primary">BẢN GHI CUỘC GỌI</p><p className="whitespace-pre-line text-sm leading-relaxed">{renderSegments(task.body_c, 'body')}</p></div>
-    <div className="mt-3 flex items-center gap-3 border border-border p-3"><ApperIcon name="Paperclip" className="h-5 w-5 text-primary"/><span><b className="block text-sm">{header.attachment_c}</b><span className="text-xs text-muted-foreground">Tệp đính kèm · chưa mở</span></span></div>
+    <div className="mt-3 flex items-center gap-3 border border-border p-3"><Icon name="Paperclip" className="h-5 w-5 text-primary"/><span><b className="block text-sm">{header.attachment_c}</b><span className="text-xs text-muted-foreground">Tệp đính kèm · chưa mở</span></span></div>
   </div>;
   if (frame === 'email') return <div className="mx-auto max-w-2xl border border-border bg-background shadow-lg">
     <div className="border-b border-border bg-muted/50 p-4"><p className="text-xs font-bold uppercase tracking-widest text-primary">Hộp thư · thư đã lưu</p><h3 className="mt-2 font-heading text-lg font-bold">{header.subject_c}</h3><dl className="mt-3 grid gap-1 text-xs sm:grid-cols-[auto_1fr]"><dt className="text-muted-foreground">Từ</dt><dd>{header.from_c}</dd><dt className="text-muted-foreground">Đến</dt><dd>{header.to_c}</dd></dl></div>
@@ -152,7 +153,7 @@ function SearchTask({ task, onComplete }) {
     <p className="mb-3 text-sm text-muted-foreground">Tìm trong phòng, ngăn kéo hoặc thư mục phù hợp.</p>
     <div className="grid gap-2 sm:grid-cols-2">{task.places_c.map((place, index) => <button key={place} type="button" onClick={() => search(index)} aria-pressed={found && index === task.target_c}
       className={`game-focus flex min-h-14 items-center gap-3 border px-4 py-3 text-left text-sm ${found && index === task.target_c ? 'border-primary bg-secondary' : 'border-border bg-background hover:bg-muted'}`}>
-      <ApperIcon name={found && index === task.target_c ? 'FolderOpen' : 'Folder'} className="h-5 w-5 shrink-0 text-primary"/>{place}
+      <Icon name={found && index === task.target_c ? 'FolderOpen' : 'Folder'} className="h-5 w-5 shrink-0 text-primary"/>{place}
     </button>)}</div>
     <Hint>{hint}</Hint>
     {found && <EvidenceViewer task={task} onComplete={onComplete}/>}
@@ -193,14 +194,14 @@ function ConnectTask({ task, onComplete }) {
     <button type="button" draggable aria-grabbed={selected} onDragStart={event => { event.dataTransfer.setData('text/plain', 'device'); setSelected(true); }}
       onClick={() => setSelected(true)} onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') setSelected(true); }}
       className={`game-focus mb-4 flex min-h-20 w-full items-center gap-4 border p-4 text-left ${selected ? 'border-primary bg-secondary' : 'border-border bg-background'}`}>
-      <ApperIcon name="Smartphone" className="h-8 w-8 shrink-0 text-primary"/><span><b className="block">{task.source_c}</b><span className="text-xs text-muted-foreground">{selected ? 'Đã chọn · hãy ghép vào cổng' : 'Điện thoại + cáp dữ liệu · kéo hoặc chọn bằng bàn phím'}</span></span>
+      <Icon name="Smartphone" className="h-8 w-8 shrink-0 text-primary"/><span><b className="block">{task.source_c}</b><span className="text-xs text-muted-foreground">{selected ? 'Đã chọn · hãy ghép vào cổng' : 'Điện thoại + cáp dữ liệu · kéo hoặc chọn bằng bàn phím'}</span></span>
     </button>
     <svg viewBox="0 0 80 60" aria-hidden="true" className="mx-auto h-12 w-16"><path d="M4 8c24 0 18 44 42 44h24" fill="none" stroke="currentColor" strokeWidth="4" strokeDasharray="5 4"/></svg>
     <div className="rounded border-4 border-foreground/70 bg-muted p-3"><div className="mb-3 min-h-16 border-2 border-border bg-background p-3 text-center font-mono text-xs text-muted-foreground">LAPTOP · FORENSIC STATION</div>
     <div className="grid gap-2 sm:grid-cols-2">{[...task.ports_c, 'Cổng USB phụ · thiết bị khác', 'Cổng sạc · không truyền dữ liệu'].map((port, index) => <button key={port} type="button" disabled={status !== 'idle'}
       onDragOver={event => event.preventDefault()} onDrop={event => { event.preventDefault(); setSelected(true); connectTo(index); }}
       onClick={() => connectTo(index)} className={`game-focus flex min-h-16 items-center gap-3 border px-4 py-3 text-left text-sm ${status === 'done' && index === task.target_c ? 'border-success bg-success-muted' : 'border-border bg-background hover:bg-muted disabled:opacity-60'}`}>
-      <ApperIcon name={status === 'done' && index === task.target_c ? 'CircleCheck' : 'Cable'} className="h-5 w-5 shrink-0 text-primary"/>{port}
+      <Icon name={status === 'done' && index === task.target_c ? 'CircleCheck' : 'Cable'} className="h-5 w-5 shrink-0 text-primary"/>{port}
     </button>)}</div></div></div>
     <Hint>{hint}</Hint>
     {status !== 'idle' && status !== 'done' && <div role="status" className="mt-4 border border-primary/40 bg-muted p-4">
@@ -239,7 +240,7 @@ function AudioTask({ task, onComplete }) {
     <p className="mb-3 text-sm text-muted-foreground">Phát, tua lại và đánh dấu điểm cắt hoặc metadata cần kiểm tra.</p>
     <div className="border border-border bg-background p-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <Button variant="outline" onClick={() => { if (playhead >= 100) setPlayhead(0); setPlaying(value => !value); }} className="min-h-11 gap-2"><ApperIcon name={playing ? 'Pause' : 'Play'} className="h-4 w-4"/>{playing ? 'Tạm dừng' : 'Phát bản ghi'}</Button>
+        <Button variant="outline" onClick={() => { if (playhead >= 100) setPlayhead(0); setPlaying(value => !value); }} className="min-h-11 gap-2"><Icon name={playing ? 'Pause' : 'Play'} className="h-4 w-4"/>{playing ? 'Tạm dừng' : 'Phát bản ghi'}</Button>
         <span className="text-xs font-mono text-muted-foreground">{(playhead / 10).toFixed(1)}s / 10.0s</span>
       </div>
       <input aria-label="Tua bản ghi âm" type="range" min="0" max="100" value={playhead} onChange={event => setPlayhead(Number(event.target.value))} className="game-range mt-3 w-full"/>
