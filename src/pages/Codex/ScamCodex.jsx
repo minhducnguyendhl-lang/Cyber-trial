@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { toast } from 'sonner';
-import ApperIcon from '@/components/ApperIcon';
+import * as Lucide from 'lucide-react';
+const Icon = ({ name, className, ...props }) => { const C = Lucide[name] || Lucide.Circle; return <C className={className} aria-hidden={props['aria-label'] ? undefined : true} {...props} />; };
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription, SheetFooter } from '@/components/ui/sheet';
@@ -32,7 +33,7 @@ export default function ScamCodex() {
   }
   return <div className="mx-auto max-w-5xl px-5 py-6 sm:px-8 sm:py-9">
     <PageHeader title={t('Sổ Tay Lừa Đảo', 'Scam Codex')} subtitle={t('Nhận diện cái bẫy. Ghi nhớ cách thoát. Bài học mở khóa sau mỗi vụ án.', 'Recognize the trap. Remember the safe response. Unlock lessons by completing cases.')}
-      action={<Button variant="outline" onClick={printGuide} className="h-11 gap-2 border-border px-4 text-xs font-bold hover:bg-secondary"><ApperIcon name="FileDown" className="h-4 w-4"/>Xuất sổ tay PDF</Button>}/>
+      action={<Button variant="outline" onClick={printGuide} className="h-11 gap-2 border-border px-4 text-xs font-bold hover:bg-secondary"><Icon name="FileDown" className="h-4 w-4"/>Xuất sổ tay PDF</Button>}/>
     <div className="mb-6 flex items-center gap-4 border-l-4 border-chart-2 bg-secondary px-4 py-3">
       <svg viewBox="0 0 44 44" className="h-11 w-11 -rotate-90" aria-label={`${totalCompleted}/${CHAPTERS.length} bài học đã mở`}>
         <circle cx="22" cy="22" r="18" fill="none" stroke="var(--border)" strokeWidth="3"/><circle cx="22" cy="22" r="18" fill="none" stroke="var(--chart-2)" strokeWidth="3" strokeDasharray={`${totalCompleted / CHAPTERS.length * 113} 113`}/>
@@ -44,19 +45,19 @@ export default function ScamCodex() {
         <button type="button" role="tab" aria-selected={filter === 'all'} onClick={() => setFilter('all')} className={`game-focus shrink-0 border px-4 py-3 text-xs font-bold transition-colors hover:bg-secondary ${filter === 'all' ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card'}`}>Tất cả</button>
         {CHAPTERS.map(chapter => <button type="button" key={chapter.key_c} role="tab" aria-selected={filter === chapter.key_c} onClick={() => setFilter(chapter.key_c)} className={`game-focus shrink-0 border px-4 py-3 text-xs font-semibold transition-colors hover:bg-secondary ${filter === chapter.key_c ? 'border-primary bg-primary text-primary-foreground' : 'border-border bg-card'}`}>{chapter.short_c}</button>)}
       </div>
-      <div className="relative"><ApperIcon name="Search" className="absolute left-3 top-3.5 h-4 w-4 text-muted-foreground"/><Input aria-label="Tìm kiếm sổ tay" value={search} onChange={e => setSearch(e.target.value)} placeholder="Tìm tên thủ đoạn, OTP, chuyển tiền…" className="h-12 border-input bg-card pl-10 text-sm"/></div>
+      <div className="relative"><Icon name="Search" className="absolute left-3 top-3.5 h-4 w-4 text-muted-foreground"/><Input aria-label="Tìm kiếm sổ tay" value={search} onChange={e => setSearch(e.target.value)} placeholder="Tìm tên thủ đoạn, OTP, chuyển tiền…" className="h-12 border-input bg-card pl-10 text-sm"/></div>
     </div>
     <div className="mt-5 space-y-3">
       {entries.map(chapter => {
         const index = CHAPTERS.indexOf(chapter);
         const open = Boolean(save.completed_c[index]);
         return <button key={chapter.key_c} type="button" onClick={() => { setSelected(index); setAnswers({}); }} className="game-focus panel-cut flex min-h-24 w-full items-center gap-4 border border-border bg-card p-4 text-left shadow-xs transition-colors hover:border-primary/50 hover:bg-muted sm:p-5">
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center bg-secondary text-accent-foreground"><ApperIcon name={ICONS[index]} className="h-5 w-5"/></span>
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center bg-secondary text-accent-foreground"><Icon name={ICONS[index]} className="h-5 w-5"/></span>
           <span className="min-w-0 flex-1"><span className="block font-heading text-2xl font-semibold">{chapter.category_c}</span><span className="mt-1 block line-clamp-1 text-xs text-muted-foreground">{chapter.hook_c}</span></span>
-          <span className={`flex shrink-0 items-center gap-2 text-xs ${open ? 'text-success' : 'text-muted-foreground'}`}><ApperIcon name={open ? 'BookOpen' : 'LockKeyhole'} className="h-4 w-4"/><span className="hidden sm:inline">{open ? 'Đã mở' : `Vụ ${chapter.number_c}`}</span></span>
+          <span className={`flex shrink-0 items-center gap-2 text-xs ${open ? 'text-success' : 'text-muted-foreground'}`}><Icon name={open ? 'BookOpen' : 'LockKeyhole'} className="h-4 w-4"/><span className="hidden sm:inline">{open ? 'Đã mở' : `Vụ ${chapter.number_c}`}</span></span>
         </button>;
       })}
-      {!entries.length && <div className="panel-cut border border-dashed border-border p-10 text-center"><ApperIcon name="SearchX" className="mx-auto mb-4 h-10 w-10 text-muted-foreground"/><p className="text-sm text-muted-foreground">Không tìm thấy bài học phù hợp. Thử từ khóa khác.</p><Button variant="outline" onClick={() => { setSearch(''); setFilter('all'); }} className="mt-5 h-11 border-border">Xóa tìm kiếm</Button></div>}
+      {!entries.length && <div className="panel-cut border border-dashed border-border p-10 text-center"><Icon name="SearchX" className="mx-auto mb-4 h-10 w-10 text-muted-foreground"/><p className="text-sm text-muted-foreground">Không tìm thấy bài học phù hợp. Thử từ khóa khác.</p><Button variant="outline" onClick={() => { setSearch(''); setFilter('all'); }} className="mt-5 h-11 border-border">Xóa tìm kiếm</Button></div>}
     </div>
     <Sheet open={selected != null} onOpenChange={open => { if (!open) setSelected(null); }}>
       <SheetContent side="bottom" className="flex h-[94dvh] flex-col gap-0 border-border bg-background p-0">
@@ -65,9 +66,9 @@ export default function ScamCodex() {
           {chapter && (unlocked ? <div className="mx-auto max-w-3xl space-y-7">
             <p className="text-base leading-relaxed">{chapter.definition_c}</p>
             <section><h2 className="mb-4 font-heading text-3xl font-semibold">Cách cái bẫy vận hành</h2><ol className="space-y-4">{chapter.mechanism_c.map((step, i) => <li key={i} className="flex gap-4 text-sm leading-relaxed"><span className="font-heading text-3xl font-bold text-primary">{i + 1}</span><span className="pt-1">{step}</span></li>)}</ol></section>
-            <section><h2 className="mb-3 font-heading text-3xl font-semibold">Dấu hiệu cảnh báo</h2><ul className="space-y-3">{chapter.clues_c.map((clue, i) => <li key={i} className="flex gap-3 text-sm leading-relaxed"><ApperIcon name="Flag" className="mt-1 h-4 w-4 shrink-0 text-primary"/>{clue[3]}</li>)}</ul></section>
+            <section><h2 className="mb-3 font-heading text-3xl font-semibold">Dấu hiệu cảnh báo</h2><ul className="space-y-3">{chapter.clues_c.map((clue, i) => <li key={i} className="flex gap-3 text-sm leading-relaxed"><Icon name="Flag" className="mt-1 h-4 w-4 shrink-0 text-primary"/>{clue[3]}</li>)}</ul></section>
             <section className="panel-cut border border-success-border bg-success-muted p-5"><h2 className="mb-3 font-heading text-3xl font-bold text-success">Nếu bạn đang bị nhắm tới</h2><p className="text-sm leading-relaxed">{chapter.action_c}</p><p className="mt-4 text-sm leading-relaxed">{REPORT_TEXT}</p></section>
-            <a href={REFERENCE_URL} target="_blank" rel="noreferrer" className="game-focus inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent-foreground hover:underline">Đọc thông tin từ Bộ Công an<ApperIcon name="ExternalLink" className="h-4 w-4"/></a>
+            <a href={REFERENCE_URL} target="_blank" rel="noreferrer" className="game-focus inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent-foreground hover:underline">Đọc thông tin từ Bộ Công an<Icon name="ExternalLink" className="h-4 w-4"/></a>
             <section className="border-t border-border pt-6">
               <h2 className="mb-4 font-heading text-3xl font-semibold">Thử phản xạ an toàn</h2>
               {[0, 1].map(q => <div key={q} className="mb-6 space-y-3">
@@ -76,9 +77,9 @@ export default function ScamCodex() {
                 {answers[q] != null && <p aria-live="polite" className={`text-sm ${answers[q] === 0 ? 'text-success' : 'text-destructive'}`}>{answers[q] === 0 ? 'Đúng. Kiểm chứng trước khi hành động.' : `Chưa đúng. Hãy nhớ: ${chapter.questions_c[q][1]}`}</p>}
               </div>)}
             </section>
-          </div> : <div className="mx-auto flex max-w-md flex-col items-center justify-center py-16 text-center"><ApperIcon name="LockKeyhole" className="mb-5 h-14 w-14 text-primary"/><h2 className="font-heading text-3xl font-semibold">Bài học vẫn đang khóa</h2><p className="mt-3 text-sm leading-relaxed text-muted-foreground">Hoàn thành Vụ {chapter.number_c} để mở khóa bài học này.</p><Link to="/chapters" onClick={() => setSelected(null)} className="game-focus panel-cut mt-6 flex min-h-12 items-center justify-center bg-primary px-8 font-bold text-primary-foreground hover:bg-primary/90">Chơi ngay</Link></div>)}
+          </div> : <div className="mx-auto flex max-w-md flex-col items-center justify-center py-16 text-center"><Icon name="LockKeyhole" className="mb-5 h-14 w-14 text-primary"/><h2 className="font-heading text-3xl font-semibold">Bài học vẫn đang khóa</h2><p className="mt-3 text-sm leading-relaxed text-muted-foreground">Hoàn thành Vụ {chapter.number_c} để mở khóa bài học này.</p><Link to="/chapters" onClick={() => setSelected(null)} className="game-focus panel-cut mt-6 flex min-h-12 items-center justify-center bg-primary px-8 font-bold text-primary-foreground hover:bg-primary/90">Chơi ngay</Link></div>)}
         </div>
-        <SheetFooter className="shrink-0 border-t border-border p-6"><Button disabled={!unlocked} onClick={() => shareSafetyCard(chapter.category_c, [chapter.action_c, ...chapter.clues_c.slice(0, 3).map(c => c[3])])} className="mx-auto h-12 w-full max-w-3xl gap-2 bg-primary font-bold text-primary-foreground hover:bg-primary/90"><ApperIcon name="Share2" className="h-4 w-4"/>Chia sẻ thẻ an toàn</Button></SheetFooter>
+        <SheetFooter className="shrink-0 border-t border-border p-6"><Button disabled={!unlocked} onClick={() => shareSafetyCard(chapter.category_c, [chapter.action_c, ...chapter.clues_c.slice(0, 3).map(c => c[3])])} className="mx-auto h-12 w-full max-w-3xl gap-2 bg-primary font-bold text-primary-foreground hover:bg-primary/90"><Icon name="Share2" className="h-4 w-4"/>Chia sẻ thẻ an toàn</Button></SheetFooter>
       </SheetContent>
     </Sheet>
     <div className="print-only">
