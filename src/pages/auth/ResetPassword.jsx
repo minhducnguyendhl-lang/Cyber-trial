@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { sdk } from '@/services/sdk';
-import ApperIcon from '@/components/ApperIcon';
+import * as Lucide from 'lucide-react';
+const Icon = ({ name, className, ...props }) => { const C = Lucide[name] || Lucide.Circle; return <C className={className} aria-hidden={props['aria-label'] ? undefined : true} {...props} />; };
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
@@ -61,7 +62,7 @@ function HeadlessResetPassword() {
       <AuthLayout title="Password reset" icon="CheckCircle">
         <div className="rounded-xl border bg-muted/30 p-5 text-center space-y-4">
           <div className="size-12 rounded-full bg-success/10 flex items-center justify-center mx-auto">
-            <ApperIcon name="CheckCircle" size={24} className="text-success" />
+            <Icon name="CheckCircle" size={24} className="text-success" />
           </div>
           <p className="text-sm text-foreground">Your password has been reset successfully.</p>
           <Button asChild className="w-full h-9">
@@ -97,7 +98,7 @@ function HeadlessResetPassword() {
               className="absolute inset-y-0 right-0 flex items-center pr-3 text-muted-foreground hover:text-foreground"
               tabIndex={-1}
             >
-              <ApperIcon name={showPassword ? 'EyeOff' : 'Eye'} size={16} />
+              <Icon name={showPassword ? 'EyeOff' : 'Eye'} size={16} />
             </button>
           </div>
         </div>
@@ -118,7 +119,7 @@ function HeadlessResetPassword() {
               className="absolute inset-y-0 right-0 flex items-center pr-3 text-muted-foreground hover:text-foreground"
               tabIndex={-1}
             >
-              <ApperIcon name={showConfirmPassword ? 'EyeOff' : 'Eye'} size={16} />
+              <Icon name={showConfirmPassword ? 'EyeOff' : 'Eye'} size={16} />
             </button>
           </div>
         </div>
