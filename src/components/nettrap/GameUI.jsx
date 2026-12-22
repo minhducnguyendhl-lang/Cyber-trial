@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { toast } from "sonner";
-import ApperIcon from "@/components/ApperIcon";
+import * as Lucide from 'lucide-react';
+const Icon = ({ name, className, ...props }) => { const C = Lucide[name] || Lucide.Circle; return <C className={className} aria-hidden={props['aria-label'] ? undefined : true} {...props} />; };
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { LANGUAGES, TEXT_SPEEDS } from "./story";
@@ -12,7 +13,7 @@ export function PageHeader({ title, subtitle, back = '/', action }) {
   return <header className="mb-7 space-y-5">
     <div className="flex items-center justify-between gap-3">
       <Link to={back} aria-label={t('Quay lại', 'Go back')} className="game-focus flex h-11 w-11 items-center justify-center border border-border bg-card transition-colors hover:bg-accent">
-        <ApperIcon name="ArrowLeft" className="h-5 w-5"/>
+        <Icon name="ArrowLeft" className="h-5 w-5"/>
       </Link>
       <nav aria-label={t('Menu trò chơi', 'Game menu')} className="flex items-center gap-1 text-xs font-semibold sm:gap-4">
         <Link className="game-focus px-2 py-3 transition-colors hover:text-primary" to="/chapters">{t('Vụ án', 'Cases')}</Link>
@@ -69,7 +70,7 @@ export function SettingsDrawer() {
 
 export function Stars({ count = 0, className = '' }) {
   return <span className={`inline-flex gap-1 ${className}`} aria-label={`${count}/3 sao`}>
-    {[0, 1, 2].map(i => <ApperIcon key={i} name="Star" className={`h-4 w-4 ${i < count ? 'fill-warning text-warning' : 'text-muted-foreground/40'}`}/>)}
+    {[0, 1, 2].map(i => <Icon key={i} name="Star" className={`h-4 w-4 ${i < count ? 'fill-warning text-warning' : 'text-muted-foreground/40'}`}/>)}
   </span>;
 }
 
