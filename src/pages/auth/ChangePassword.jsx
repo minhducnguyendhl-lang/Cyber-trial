@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { sdk } from '@/services/sdk';
-import ApperIcon from '@/components/ApperIcon';
+import * as Lucide from 'lucide-react';
+const Icon = ({ name, className, ...props }) => { const C = Lucide[name] || Lucide.Circle; return <C className={className} aria-hidden={props['aria-label'] ? undefined : true} {...props} />; };
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
@@ -63,7 +64,7 @@ function HeadlessChangePassword() {
       <div className="max-w-[28rem] mx-auto p-6">
         <div className="flex flex-col items-center gap-3 mb-6">
           <div className="size-16 rounded-full bg-gradient-to-br from-success to-success/60 flex items-center justify-center">
-            <ApperIcon name="CheckCircle" size={28} className="text-success-foreground" />
+            <Icon name="CheckCircle" size={28} className="text-success-foreground" />
           </div>
           <h1 className="text-lg font-semibold tracking-tight">Password changed</h1>
         </div>
@@ -78,7 +79,7 @@ function HeadlessChangePassword() {
     <div className="max-w-[28rem] mx-auto p-6">
       <div className="flex flex-col items-center gap-3 mb-6">
         <div className="size-16 rounded-full bg-gradient-to-br from-primary to-primary/60 flex items-center justify-center">
-          <ApperIcon name="Lock" size={28} className="text-primary-foreground" />
+          <Icon name="Lock" size={28} className="text-primary-foreground" />
         </div>
         <div className="text-center">
           <h1 className="text-lg font-semibold tracking-tight">Change password</h1>
@@ -143,7 +144,7 @@ function PasswordField({ id, label, value, onChange, show, onToggle, autoFocus }
           className="absolute inset-y-0 right-0 flex items-center pr-3 text-muted-foreground hover:text-foreground"
           tabIndex={-1}
         >
-          <ApperIcon name={show ? 'EyeOff' : 'Eye'} size={16} />
+          <Icon name={show ? 'EyeOff' : 'Eye'} size={16} />
         </button>
       </div>
     </div>
