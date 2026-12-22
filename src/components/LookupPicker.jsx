@@ -2,7 +2,8 @@ import { useState, useEffect, useRef, useMemo, useCallback, useId } from 'react'
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Loader2 } from 'lucide-react';
-import ApperIcon from '@/components/ApperIcon';
+import * as Lucide from 'lucide-react';
+const Icon = ({ name, className, ...props }) => { const C = Lucide[name] || Lucide.Circle; return <C className={className} aria-hidden={props['aria-label'] ? undefined : true} {...props} />; };
 import { useIsMobile } from '@/hooks/useIsMobile';
 import { sdk } from '@/services/sdk';
 import { cn } from '@/lib/utils';
@@ -293,7 +294,7 @@ function LookupPicker({
           )}
         >
           {allLabel}
-          {!value && <ApperIcon name="Check" size={15} className="text-primary shrink-0" />}
+          {!value && <Icon name="Check" size={15} className="text-primary shrink-0" />}
         </div>
       )}
       {filtered.map((item, i) => {
@@ -315,7 +316,7 @@ function LookupPicker({
             )}
           >
             <span className="truncate mr-2">{getLabel(item)}</span>
-            {isSelected && <ApperIcon name="Check" size={15} className="text-primary shrink-0" />}
+            {isSelected && <Icon name="Check" size={15} className="text-primary shrink-0" />}
           </div>
         );
       })}
@@ -338,7 +339,7 @@ function LookupPicker({
       <div className="flex items-center gap-1.5 p-2 sm:p-1.5 border-b border-border">
         {showSearchInput && (
           <div className="relative flex-1">
-            <ApperIcon name="Search" size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none" />
+            <Icon name="Search" size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground pointer-events-none" />
             <Input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
@@ -360,7 +361,7 @@ function LookupPicker({
             className="shrink-0 size-9 sm:size-7"
             aria-label="Refresh list"
           >
-            <ApperIcon name="RefreshCw" size={14} className={loading ? 'animate-spin' : ''} />
+            <Icon name="RefreshCw" size={14} className={loading ? 'animate-spin' : ''} />
           </Button>
         )}
       </div>
@@ -374,7 +375,7 @@ function LookupPicker({
         onClick={() => onCreate()}
         className="flex items-center gap-2 px-4 py-2.5 sm:px-3 sm:py-2 text-sm font-medium text-primary border-t border-border transition-colors hover:bg-muted active:bg-primary/10"
       >
-        <ApperIcon name="Plus" size={15} />
+        <Icon name="Plus" size={15} />
         {createLabel}
       </button>
     ) : null
@@ -413,10 +414,10 @@ function LookupPicker({
               className="rounded-full p-1 hover:bg-muted active:bg-muted/80 transition-colors"
               aria-label="Clear selection"
             >
-              <ApperIcon name="X" size={14} className="text-muted-foreground" />
+              <Icon name="X" size={14} className="text-muted-foreground" />
             </span>
           )}
-          <ApperIcon name="ChevronsUpDown" size={15} className="text-muted-foreground" />
+          <Icon name="ChevronsUpDown" size={15} className="text-muted-foreground" />
         </span>
       </button>
 
@@ -436,7 +437,7 @@ function LookupPicker({
                 className="rounded-full p-1.5 hover:bg-muted transition-colors"
                 aria-label="Close"
               >
-                <ApperIcon name="X" size={18} className="text-muted-foreground" />
+                <Icon name="X" size={18} className="text-muted-foreground" />
               </button>
             </div>
             {renderToolbar()}
