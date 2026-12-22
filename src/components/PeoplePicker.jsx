@@ -4,7 +4,8 @@ import { sdk } from '@/services/sdk';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
-import ApperIcon from '@/components/ApperIcon';
+import * as Lucide from 'lucide-react';
+const Icon = ({ name, className, ...props }) => { const C = Lucide[name] || Lucide.Circle; return <C className={className} aria-hidden={props['aria-label'] ? undefined : true} {...props} />; };
 import { useIsMobile } from '@/hooks/useIsMobile';
 import { cn } from '@/lib/utils';
 
@@ -215,7 +216,7 @@ export default function PeoplePicker({
                 <p className="text-sm truncate">{getUserLabel(user)}</p>
                 <p className="text-xs text-muted-foreground truncate">{user.Email}</p>
               </div>
-              {checked && <ApperIcon name="Check" size={15} className="text-primary shrink-0" />}
+              {checked && <Icon name="Check" size={15} className="text-primary shrink-0" />}
             </div>
           );
         })
@@ -239,7 +240,7 @@ export default function PeoplePicker({
                   className="rounded-sm hover:text-destructive"
                   aria-label={`Remove ${person.User?.Name}`}
                 >
-                  <ApperIcon name="X" className="size-3" />
+                  <Icon name="X" className="size-3" />
                 </button>
               )}
             </Badge>
@@ -268,7 +269,7 @@ export default function PeoplePicker({
         <span className="text-muted-foreground truncate">
           {selected.length ? `${selected.length} selected` : placeholder}
         </span>
-        <ApperIcon name="ChevronsUpDown" size={15} className="ml-auto text-muted-foreground shrink-0" />
+        <Icon name="ChevronsUpDown" size={15} className="ml-auto text-muted-foreground shrink-0" />
       </button>
 
       {/* Mobile bottom sheet */}
@@ -282,7 +283,7 @@ export default function PeoplePicker({
             <div className="px-4 pb-2 flex items-center justify-between">
               <span className="text-sm font-medium text-foreground">{ariaLabel ?? placeholder}</span>
               <button type="button" onClick={closeDropdown} className="rounded-full p-1.5 hover:bg-muted transition-colors" aria-label="Close">
-                <ApperIcon name="X" size={18} className="text-muted-foreground" />
+                <Icon name="X" size={18} className="text-muted-foreground" />
               </button>
             </div>
             <div className="px-3 pb-2">
