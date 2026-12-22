@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
-import ApperIcon from '@/components/ApperIcon';
+import * as Lucide from 'lucide-react';
+const Icon = ({ name, className, ...props }) => { const C = Lucide[name] || Lucide.Circle; return <C className={className} aria-hidden={props['aria-label'] ? undefined : true} {...props} />; };
 import { Button } from '@/components/ui/button';
 import { CHAPTERS } from '@/components/nettrap/story';
 import { useGame } from '@/components/nettrap/GameState';
@@ -35,7 +36,7 @@ export default function ChapterSelect() {
               <div className="absolute inset-0 bg-gradient-to-t from-card to-transparent"/>
               <span className="panel-cut absolute left-4 top-4 bg-primary px-3 py-1 font-heading text-xl font-bold text-primary-foreground">VỤ {chapter.number_c}</span>
               {completed && <span className="absolute right-4 top-5 -rotate-6 border-2 border-success px-2 py-1 font-heading text-lg font-bold text-success">{t('HOÀN THÀNH', 'COMPLETE')}</span>}
-              {locked && <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-muted-foreground"><ApperIcon name="LockKeyhole" className="h-7 w-7"/><p className="text-xs">{t('Hoàn thành vụ trước để mở khóa', 'Complete the previous case to unlock')}</p></div>}
+              {locked && <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-muted-foreground"><Icon name="LockKeyhole" className="h-7 w-7"/><p className="text-xs">{t('Hoàn thành vụ trước để mở khóa', 'Complete the previous case to unlock')}</p></div>}
             </div>
             <div className="px-5 pb-5 pt-1">
               <div className="flex items-center justify-between gap-2">
@@ -47,7 +48,7 @@ export default function ChapterSelect() {
               <div className="mt-4 flex items-center justify-between"><span className="text-xs text-muted-foreground">{completed ? t('Đã hoàn thành', 'Completed') : t('Chưa hoàn thành', 'Not completed')}</span><span className="text-[10px] uppercase tracking-widest text-muted-foreground">{locked ? 'LOCKED' : '15–30 MIN'}</span></div>
             </div>
           </button>
-          {completed && <Button type="button" variant="ghost" onClick={() => enter(i, true)} className="absolute bottom-3 right-4 h-10 bg-card text-xs font-semibold text-primary opacity-100 hover:bg-secondary md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100"><ApperIcon name="RotateCcw" className="mr-2 h-3 w-3"/>{t('Chơi lại', 'Replay')}</Button>}
+          {completed && <Button type="button" variant="ghost" onClick={() => enter(i, true)} className="absolute bottom-3 right-4 h-10 bg-card text-xs font-semibold text-primary opacity-100 hover:bg-secondary md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100"><Icon name="RotateCcw" className="mr-2 h-3 w-3"/>{t('Chơi lại', 'Replay')}</Button>}
         </motion.div>;
       })}
     </div>
