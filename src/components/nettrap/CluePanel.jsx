@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import ApperIcon from '@/components/ApperIcon';
+import * as Lucide from 'lucide-react';
+const Icon = ({ name, className, ...props }) => { const C = Lucide[name] || Lucide.Circle; return <C className={className} aria-hidden={props['aria-label'] ? undefined : true} {...props} />; };
 import { useGame } from './GameState';
 
 export default function CluePanel({ compact = false }) {
@@ -23,14 +24,14 @@ export default function CluePanel({ compact = false }) {
                 <div className="evidence-face panel-cut absolute inset-0 flex flex-col border border-border bg-card p-5 shadow-sm">
                   <div className="mb-3 flex items-center justify-between">
                     <span className="font-heading text-xl font-bold text-primary">E / {String(i + 1).padStart(2, '0')}</span>
-                    <ApperIcon name={unlocked ? 'Pin' : 'LockKeyhole'} className="h-4 w-4 text-muted-foreground"/>
+                    <Icon name={unlocked ? 'Pin' : 'LockKeyhole'} className="h-4 w-4 text-muted-foreground"/>
                   </div>
                   {unlocked ? <>
                     <div className="mb-3 truncate border-l-2 border-primary bg-muted px-3 py-2 font-mono text-xs text-muted-foreground">{clue[2]}</div>
                     <h2 className="font-heading text-2xl font-semibold">{clue[0]}</h2>
                     <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{clue[1]}</p>
                     <span className="mt-auto pt-3 text-xs text-accent-foreground">{t('Chạm để đọc chứng cứ ↻', 'Tap to inspect ↻')}</span>
-                  </> : <div className="flex flex-1 flex-col items-center justify-center text-muted-foreground"><ApperIcon name="Fingerprint" className="mb-3 h-10 w-10 opacity-30"/><span className="font-heading text-3xl">???</span><p className="mt-2 text-xs">{t('Tìm trong hội thoại', 'Find in the dialogue')}</p></div>}
+                  </> : <div className="flex flex-1 flex-col items-center justify-center text-muted-foreground"><Icon name="Fingerprint" className="mb-3 h-10 w-10 opacity-30"/><span className="font-heading text-3xl">???</span><p className="mt-2 text-xs">{t('Tìm trong hội thoại', 'Find in the dialogue')}</p></div>}
                 </div>
                 <div className="evidence-face evidence-back panel-cut absolute inset-0 flex flex-col border border-primary/40 bg-secondary p-5">
                   <p className="text-xs font-bold text-accent-foreground">{t('BẢN CHỤP CHỨNG CỨ', 'EVIDENCE TRANSCRIPT')} · 22.10.2026</p>
@@ -59,8 +60,8 @@ export default function CluePanel({ compact = false }) {
         </div>
       </details>
       <div className="sticky bottom-0 mt-4 bg-background py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
-        {ready ? <Link to="/verdict" className="game-focus panel-cut flex min-h-14 items-center justify-center gap-3 bg-primary px-5 font-bold text-primary-foreground transition-colors hover:bg-primary/90"><ApperIcon name="Gavel" className="h-5 w-5"/>{t('Đi đến phiên tòa', 'Go to trial')}</Link>
-          : <Link to="/investigation" className="game-focus panel-cut flex min-h-14 items-center justify-center gap-2 bg-muted px-4 text-sm text-muted-foreground"><ApperIcon name="Search" className="h-4 w-4"/>{t('Tiếp tục tìm chứng cứ', 'Continue investigating')}</Link>}
+        {ready ? <Link to="/verdict" className="game-focus panel-cut flex min-h-14 items-center justify-center gap-3 bg-primary px-5 font-bold text-primary-foreground transition-colors hover:bg-primary/90"><Icon name="Gavel" className="h-5 w-5"/>{t('Đi đến phiên tòa', 'Go to trial')}</Link>
+          : <Link to="/investigation" className="game-focus panel-cut flex min-h-14 items-center justify-center gap-2 bg-muted px-4 text-sm text-muted-foreground"><Icon name="Search" className="h-4 w-4"/>{t('Tiếp tục tìm chứng cứ', 'Continue investigating')}</Link>}
       </div>
     </div>
   </div>;
