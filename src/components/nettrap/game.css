@@ -105,3 +105,139 @@
   .evidence-flip-inner { transition: none; }
   .string-reveal { stroke-dashoffset: 0; }
 }
+/* ===== Danganronpa-inspired (Phase 1, mounted experimentally) ===== */
+.dr-theme {
+  --dr-pink: #ff2d78;
+  --dr-cyan: #00e5ff;
+  --dr-lime: #d7ff3f;
+  --dr-ink: #0a0a0f;
+  --dr-paper: #f7f4ef;
+}
+.dr-scene-shell {
+  position: relative;
+}
+.dr-scene-shell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(115deg, transparent 0 48%, color-mix(in oklab, var(--dr-pink) 16%, transparent) 48% 50%, transparent 50% 100%),
+    repeating-linear-gradient(135deg, transparent 0 14px, rgba(255,255,255,.02) 14px 28px);
+  mix-blend-mode: screen;
+  opacity: .55;
+}
+.dr-dialogue {
+  border: 2px solid color-mix(in oklab, var(--dr-pink) 65%, var(--border));
+  background:
+    linear-gradient(180deg, color-mix(in oklab, var(--background) 90%, #12060d 10%), color-mix(in oklab, var(--background) 96%, black 4%));
+  box-shadow: 8px 8px 0 color-mix(in oklab, var(--dr-cyan) 22%, transparent), 0 0 0 1px rgba(255,255,255,.04) inset;
+}
+.dr-nameplate {
+  background: linear-gradient(90deg, var(--dr-pink), #b3004b);
+  color: white;
+  box-shadow: 4px 4px 0 rgba(0,229,255,.35);
+  transform: skewX(-10deg);
+}
+.dr-nameplate > span { display:inline-block; transform: skewX(10deg); }
+.dr-keyword {
+  background: linear-gradient(180deg, transparent 20%, color-mix(in oklab, var(--dr-lime) 70%, transparent) 20% 88%, transparent 88%);
+  color: inherit;
+  padding: 0 .12em;
+  font-weight: 800;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.dr-keyword-hot {
+  background: linear-gradient(180deg, transparent 15%, color-mix(in oklab, var(--dr-pink) 55%, transparent) 15% 90%, transparent 90%);
+  color: #fff;
+}
+.dr-cut-transition {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  overflow: hidden;
+}
+.dr-cut-transition::before,
+.dr-cut-transition::after {
+  content: "";
+  position: absolute;
+  left: -10%;
+  width: 120%;
+  height: 55%;
+  background: linear-gradient(90deg, var(--dr-pink), #111 45%, var(--dr-cyan));
+  opacity: .92;
+}
+.dr-cut-transition::before {
+  top: -60%;
+  transform: skewY(-6deg);
+  animation: dr-cut-top 420ms ease-out forwards;
+}
+.dr-cut-transition::after {
+  bottom: -60%;
+  transform: skewY(-6deg);
+  animation: dr-cut-bottom 420ms ease-out forwards;
+}
+.dr-cut-label {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) skewX(-10deg);
+  z-index: 2;
+  background: #0b0b0f;
+  color: var(--dr-lime);
+  border: 2px solid var(--dr-pink);
+  padding: .5rem 1rem;
+  font-weight: 900;
+  letter-spacing: .18em;
+  font-size: clamp(14px, 2.5vw, 24px);
+  text-transform: uppercase;
+  animation: dr-cut-label 420ms ease-out forwards;
+  white-space: nowrap;
+}
+@keyframes dr-cut-top {
+  0% { top: -60%; }
+  35% { top: -5%; }
+  100% { top: -60%; }
+}
+@keyframes dr-cut-bottom {
+  0% { bottom: -60%; }
+  35% { bottom: -5%; }
+  100% { bottom: -60%; }
+}
+@keyframes dr-cut-label {
+  0% { opacity: 0; transform: translate(-50%,-50%) skewX(-10deg) scale(1.2); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%,-50%) skewX(-10deg) scale(.95); }
+}
+.dr-bullet-frame {
+  border: 2px solid color-mix(in oklab, var(--dr-cyan) 65%, var(--border));
+  background: linear-gradient(180deg, color-mix(in oklab, var(--card) 86%, #041318 14%), var(--card));
+  box-shadow: 5px 5px 0 color-mix(in oklab, var(--dr-pink) 25%, transparent);
+}
+.dr-bullet-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .2rem .55rem;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #041318;
+  background: var(--dr-lime);
+  transform: skewX(-10deg);
+}
+.dr-bullet-tag > * { transform: skewX(10deg); }
+.dr-choice-danger {
+  border-color: color-mix(in oklab, var(--dr-pink) 60%, var(--border)) !important;
+}
+.dr-investigation .dr-bullet-frame:hover {
+  border-color: var(--dr-pink);
+}
+@media (prefers-reduced-motion: reduce) {
+  .dr-cut-transition::before,
+  .dr-cut-transition::after,
+  .dr-cut-label { animation: none !important; display: none; }
+}
