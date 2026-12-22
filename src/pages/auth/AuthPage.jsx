@@ -4,7 +4,8 @@ import { useDispatch } from 'react-redux';
 import { sdk } from '@/services/sdk';
 import { setUser } from '@/store/userSlice';
 import { AUTH_PROFILES, GENERIC_AUTH } from '@/config/app.config';
-import ApperIcon from '@/components/ApperIcon';
+import * as Lucide from 'lucide-react';
+const Icon = ({ name, className, ...props }) => { const C = Lucide[name] || Lucide.Circle; return <C className={className} aria-hidden={props['aria-label'] ? undefined : true} {...props} />; };
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
@@ -157,7 +158,7 @@ export default function AuthPage({ mode }) {
               className="absolute inset-y-0 right-0 flex items-center pr-3 text-muted-foreground hover:text-foreground"
               tabIndex={-1}
             >
-              <ApperIcon name={showPassword ? 'EyeOff' : 'Eye'} size={16} />
+              <Icon name={showPassword ? 'EyeOff' : 'Eye'} size={16} />
             </button>
           </div>
         </div>
@@ -179,7 +180,7 @@ export default function AuthPage({ mode }) {
                 className="absolute inset-y-0 right-0 flex items-center pr-3 text-muted-foreground hover:text-foreground"
                 tabIndex={-1}
               >
-                <ApperIcon name={showConfirmPassword ? 'EyeOff' : 'Eye'} size={16} />
+                <Icon name={showConfirmPassword ? 'EyeOff' : 'Eye'} size={16} />
               </button>
             </div>
           </div>
@@ -226,13 +227,13 @@ function AuthFooter({ mode, profilePrefix, altLinksLeadIn, altLinks }) {
                 className="group flex items-center gap-3 rounded-lg border border-border/50 bg-muted/30 px-4 py-3 hover:border-primary/20 hover:bg-primary/[0.03] transition-all"
               >
                 <div className="flex size-8 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
-                  <ApperIcon name="UserRound" size={16} />
+                  <Icon name="UserRound" size={16} />
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-medium text-foreground">{link.label}</p>
                   {altLinksLeadIn && <p className="text-xs text-muted-foreground truncate">{altLinksLeadIn}</p>}
                 </div>
-                <ApperIcon name="ChevronRight" size={16} className="text-muted-foreground/40 group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
+                <Icon name="ChevronRight" size={16} className="text-muted-foreground/40 group-hover:text-primary group-hover:translate-x-0.5 transition-all" />
               </Link>
             ))}
           </div>
