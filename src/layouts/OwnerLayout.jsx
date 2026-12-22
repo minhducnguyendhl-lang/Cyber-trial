@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { Outlet, NavLink, Link } from 'react-router-dom';
 import { APP_CONFIG } from '@/config/app.config';
 import { Box, Menu } from 'lucide-react';
-import ApperIcon from '@/components/ApperIcon';
+import * as Lucide from 'lucide-react';
+const Icon = ({ name, className, ...props }) => { const C = Lucide[name] || Lucide.Circle; return <C className={className} aria-hidden={props['aria-label'] ? undefined : true} {...props} />; };
 import { cn } from '@/lib/utils';
 import { ErrorBoundary } from '@/components/ui/error-boundary';
 import { useOwnerLayoutData } from '@/hooks/useOwnerLayoutData';
@@ -19,7 +20,7 @@ const NavItem = ({ to, icon, label, count }) => (
       )
     }
   >
-    <ApperIcon name={icon} size={18} className="shrink-0" />
+    <Icon name={icon} size={18} className="shrink-0" />
     <span className="truncate">{label}</span>
     {count > 0 && (
       <span className="ml-auto shrink-0 text-xs font-medium bg-muted text-muted-foreground rounded-full px-2 py-0.5">
