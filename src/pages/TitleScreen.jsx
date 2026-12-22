@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import ApperIcon from '@/components/ApperIcon';
+import * as Lucide from 'lucide-react';
+const Icon = ({ name, className, ...props }) => { const C = Lucide[name] || Lucide.Circle; return <C className={className} aria-hidden={props['aria-label'] ? undefined : true} {...props} />; };
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog';
 import SceneArt from '@/components/nettrap/Art';
@@ -22,7 +23,7 @@ export default function TitleScreen() {
       <SceneArt className="absolute right-[-32%] top-0 h-[78%] w-[155%] max-w-none opacity-65 sm:right-[-12%] sm:h-full sm:w-[110%] sm:opacity-90" />
       <div className="absolute inset-0 bg-gradient-to-r from-background via-background/65 to-background/0"/>
       <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-background via-background/90 to-transparent"/>
-      {[0, 1, 2, 3, 4].map(i => <ApperIcon key={i} name="Fish" className="hook-fall absolute top-0 h-7 w-7 text-primary/20" style={{ left: `${15 + i * 19}%`, animationDelay: `${-i * 3.5}s` }}/>)}
+      {[0, 1, 2, 3, 4].map(i => <Icon key={i} name="Fish" className="hook-fall absolute top-0 h-7 w-7 text-primary/20" style={{ left: `${15 + i * 19}%`, animationDelay: `${-i * 3.5}s` }}/>)}
     </div>
     <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-6 py-10 sm:px-12 sm:py-16">
       <div className="max-w-2xl">
@@ -33,13 +34,13 @@ export default function TitleScreen() {
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted-foreground">Mười sinh viên bị mắc kẹt trong mê cung ảo rộng lớn. Bảy phân khu cách biệt, những hành lang rẽ nhánh và cổng dữ liệu bị khóa. Khi tin nhắn, giọng nói và bằng chứng đều có thể giả mạo, bạn sẽ tin vào điều gì? Điều tra, chất vấn Cyber-M và tìm đường đưa mọi người trở về.</p>
         </div>
         <div className="mt-8 flex max-w-sm flex-col gap-3">
-          <Button onClick={begin} className="h-14 rounded-full bg-primary text-base font-extrabold uppercase tracking-wider text-primary-foreground shadow-lg transition-transform hover:scale-[1.02] hover:bg-primary/90"><ApperIcon name="Play" className="mr-2 h-5 w-5 fill-current"/>{t('Bắt Đầu', 'Start')}</Button>
-          {save.has_session_c && <Button onClick={() => navigate('/play')} variant="outline" className="h-12 rounded-full border-chart-2/50 bg-background/80 text-sm font-bold text-accent-foreground hover:bg-secondary"><ApperIcon name="RotateCcw" className="mr-2 h-4 w-4"/>{t('Tiếp Tục', 'Continue')} · {t('Vụ', 'Case')} {String(save.active_c + 1).padStart(2, '0')}</Button>}
+          <Button onClick={begin} className="h-14 rounded-full bg-primary text-base font-extrabold uppercase tracking-wider text-primary-foreground shadow-lg transition-transform hover:scale-[1.02] hover:bg-primary/90"><Icon name="Play" className="mr-2 h-5 w-5 fill-current"/>{t('Bắt Đầu', 'Start')}</Button>
+          {save.has_session_c && <Button onClick={() => navigate('/play')} variant="outline" className="h-12 rounded-full border-chart-2/50 bg-background/80 text-sm font-bold text-accent-foreground hover:bg-secondary"><Icon name="RotateCcw" className="mr-2 h-4 w-4"/>{t('Tiếp Tục', 'Continue')} · {t('Vụ', 'Case')} {String(save.active_c + 1).padStart(2, '0')}</Button>}
           <Button onClick={() => setSettingsOpen(true)} variant="ghost" className="h-11 rounded-full text-sm text-muted-foreground hover:bg-muted hover:text-foreground">{t('Cài Đặt', 'Settings')}</Button>
         </div>
         <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-xs text-muted-foreground">
-          <Link to="/codex" className="game-focus flex items-center gap-2 py-2 hover:text-primary"><ApperIcon name="Library" className="h-4 w-4"/>{t('Sổ Tay Lừa Đảo', 'Scam Codex')}</Link>
-          <Link to="/gallery" className="game-focus flex items-center gap-2 py-2 hover:text-primary"><ApperIcon name="Images" className="h-4 w-4"/>{t('Thư Viện', 'Gallery')}</Link>
+          <Link to="/codex" className="game-focus flex items-center gap-2 py-2 hover:text-primary"><Icon name="Library" className="h-4 w-4"/>{t('Sổ Tay Lừa Đảo', 'Scam Codex')}</Link>
+          <Link to="/gallery" className="game-focus flex items-center gap-2 py-2 hover:text-primary"><Icon name="Images" className="h-4 w-4"/>{t('Thư Viện', 'Gallery')}</Link>
         </div>
       </div>
       <p className="mt-8 text-[10px] uppercase tracking-widest text-muted-foreground sm:absolute sm:bottom-20 sm:right-10 sm:max-w-48 sm:text-right">Solve the case.<br/>Outsmart the scammer.<br/>Stay safe.</p>
