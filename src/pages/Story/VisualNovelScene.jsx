@@ -11,6 +11,7 @@ import { useGame } from '@/components/nettrap/GameState';
 import SceneArt, { Portrait } from '@/components/nettrap/Art';
 import CluePanel from '@/components/nettrap/CluePanel';
 import { characterName, characterText } from '@/components/nettrap/characterImages';
+import { DRHighlightedText } from '@/components/nettrap/danganronpa/highlight.jsx';
 
 export const route = { path: '/play', layout: 'public', access: 'public' };
 
@@ -27,17 +28,26 @@ export default function VisualNovelScene() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [exitOpen, setExitOpen] = useState(false);
   const [skipOpen, setSkipOpen] = useState(false);
+  const [cut, setCut] = useState(false);
+  const isChapter1 = save.active_c === 0;
 
   useEffect(() => {
     setVisible(reduced ? text.length : 0);
-    if (reduced) return;
+    let cutTimer;
+    if (isChapter1 && !reduced) {
+      setCut(true);
+      cutTimer = setTimeout(() => setCut(false), 420);
+    } else {
+      setCut(false);
+    }
+    if (reduced) return () => { if (cutTimer) clearTimeout(cutTimer); };
     const speed = [55, 27, 9][TEXT_SPEEDS.indexOf(save.settings_c.speed_c)] || 27;
     const interval = setInterval(() => setVisible(v => {
       if (v >= text.length) { clearInterval(interval); return v; }
       return v + 1;
     }), speed);
-    return () => clearInterval(interval);
-  }, [save.scene_c, save.active_c, text, save.settings_c.speed_c, reduced]);
+    return () => { clearInterval(interval); if (cutTimer) clearTimeout(cutTimer); };
+  }, [save.scene_c, save.active_c, text, save.settings_c.speed_c, reduced, isChapter1]);
 
   function next() {
     if (visible < text.length) { setVisible(text.length); return; }
@@ -65,7 +75,8 @@ export default function VisualNovelScene() {
   }, [auto, visible, text.length, save.scene_c, cluesOpen, menuOpen, exitOpen]);
 
   if (!save.has_session_c) return <Navigate to="/chapters" replace/>;
-  return <div className="relative isolate min-h-[calc(100dvh-3.5rem)] overflow-hidden">
+  return <div className={`relative isolate min-h-[calc(100dvh-3.5rem)] overflow-hidden ${isChapter1 ? 'dr-theme dr-scene-shell' : ''}`}>
+    {isChapter1 && cut && <div className="dr-cut-transition" aria-hidden="true"><div className="dr-cut-label">CASE {chapter.number_c} // SCENE {String(save.scene_c + 1).padStart(2,'0')}</div></div>}
     <motion.div key={`${chapter.key_c}-${save.scene_c > 4}`} initial={reduced ? false : { opacity: .3 }} animate={{ opacity: 1 }} transition={{ duration: .35 }} className="pointer-events-none absolute inset-0 -z-10">
       <SceneArt scene={node.scene_c || chapter.scene_c} className="h-full w-full" preserveAspectRatio="xMidYMid slice"/>
       <div className="absolute inset-0 bg-gradient-to-t from-background via-background/10 to-background/30"/>
@@ -78,8 +89,8 @@ export default function VisualNovelScene() {
       </div>
       <div className="flex shrink-0 gap-1">
         <Button variant="ghost" onClick={() => setCluesOpen(true)} aria-label="Mở bảng manh mối" className="h-11 px-3 text-accent-foreground hover:bg-secondary"><Icon name="Pin" className="h-5 w-5"/><span className="ml-1 text-xs">{save.clues_c.length}</span></Button>
-        <Button variant="ghost" onClick={skipCurrent} aria-label={t('Bỏ qua đoạn', 'Skip line')} className="h-11 w-11 p-0 hover:bg-muted" title={t('Bỏ qua đoạn', 'Skip line')}><Icon name="SkipForward" className="h-5 w-5"/></Button>
-        <Button variant="ghost" onClick={() => { setAuto(false); setSkipOpen(true); }} aria-label={t('Đến điều tra', 'Skip to investigation')} className="h-11 px-2 text-[10px] font-bold uppercase tracking-wider text-primary hover:bg-secondary sm:px-3 sm:text-xs"><Icon name="ChevronsRight" className="mr-1 h-4 w-4"/><span className="hidden sm:inline">{t('Đến điều tra','Skip')}</span></Button>
+        {isChapter1 && <><Button variant="ghost" onClick={skipCurrent} aria-label={t('Bỏ qua đoạn', 'Skip line')} className="h-11 w-11 p-0 hover:bg-muted" title={t('Bỏ qua đoạn', 'Skip line')}><Icon name="SkipForward" className="h-5 w-5"/></Button>
+        <Button variant="ghost" onClick={() => { setAuto(false); setSkipOpen(true); }} aria-label={t('Đến điều tra', 'Skip to investigation')} className="h-11 px-2 text-[10px] font-bold uppercase tracking-wider text-primary hover:bg-secondary sm:px-3 sm:text-xs"><Icon name="ChevronsRight" className="mr-1 h-4 w-4"/><span className="hidden sm:inline">{t('Đến điều tra','Skip')}</span></Button></>}
         <Button variant="ghost" onClick={() => setAuto(!auto)} aria-pressed={auto} aria-label="Tự động đọc hội thoại" className={`h-11 w-11 p-0 hover:bg-muted ${auto ? 'text-primary' : 'text-muted-foreground'}`}><Icon name={auto ? 'Pause' : 'FastForward'} className="h-5 w-5"/></Button>
         <Button variant="ghost" onClick={() => setMenuOpen(true)} aria-label="Menu cảnh" className="h-11 w-11 p-0 hover:bg-muted"><Icon name="Menu" className="h-5 w-5"/></Button>
       </div>
@@ -89,20 +100,20 @@ export default function VisualNovelScene() {
       {node.speaker_c !== 'An' && <Portrait name={node.speaker_c} framing="bust" variant={CAST.find(p => p.name_c === node.speaker_c)?.variant_c || 'suspect'} emotion={node.emotion_c} className="absolute bottom-0 right-0 h-full w-[52%] opacity-100"/>}
     </div>
     <section className="relative z-20 mx-auto max-w-5xl px-3 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-6">
-      <div className="dr-panel panel-cut min-h-60 border border-border bg-background/95 p-5 shadow-lg sm:p-7">
+      <div className={`dr-panel panel-cut min-h-60 border border-border bg-background/95 p-5 shadow-lg sm:p-7 ${isChapter1 ? 'dr-dialogue' : ''}`}>
         <div className="dr-kicker mb-3">{t('Đối thoại', 'Dialogue')} · {node.investigation_c != null ? t('Manh mối', 'Clue') : node.warning_c ? t('Cảnh báo', 'Warning') : t('Cốt truyện', 'Story')}</div>
         <div className="mb-4 flex items-center justify-between gap-3">
-          <span className="panel-cut min-w-0 break-words bg-primary px-5 py-1 font-heading text-xl font-bold text-primary-foreground">{characterName(node.speaker_c)}</span>
+          <span className={`panel-cut min-w-0 break-words px-5 py-1 font-heading text-xl font-bold text-primary-foreground ${isChapter1 ? 'dr-nameplate' : 'bg-primary'}`}><span>{characterName(node.speaker_c)}</span></span>
           <span className="shrink-0 text-xs text-muted-foreground">{node.warning_c && node.speaker_c === 'Cyber-M' ? 'Thông báo sự cố' : node.investigation_c != null ? 'Khám nghiệm chứng cứ' : ({ neutral: 'Bình tĩnh', happy: 'Vui mừng', scared: 'Sợ hãi', shocked: 'Hoang mang', confused: 'Hoang mang', determined: 'Kiên cường', suspicious: 'Suy tư', angry: 'Giận dữ' }[node.emotion_c] || 'Đối thoại')}</span>
         </div>
         <button type="button" onClick={next} className="game-focus block min-h-20 w-full whitespace-pre-wrap break-words text-left text-base leading-[1.9] sm:text-lg" aria-label={visible < text.length ? 'Hiện toàn bộ hội thoại' : 'Đọc tiếp hội thoại'}>
-          {text.slice(0, visible)}
-          {visible < text.length && <span className="text-primary" aria-hidden="true">▌</span>}
+          {isChapter1 ? <DRHighlightedText text={text.slice(0, visible)} enabled={isChapter1} /> : text.slice(0, visible)}
+          {visible < text.length && <span className={isChapter1 ? 'text-[#ff2d78]' : 'text-primary'} aria-hidden="true">▌</span>}
         </button>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <Button onClick={skipCurrent} variant="outline" className="h-10 border-border px-3 text-xs font-semibold"><Icon name="SkipForward" className="mr-2 h-4 w-4"/>{visible < text.length ? t('Hiện hết', 'Show all') : t('Bỏ qua đoạn', 'Skip line')}</Button>
-            <Button onClick={() => { setAuto(false); setSkipOpen(true); }} variant="ghost" className="h-10 px-3 text-xs font-semibold text-primary hover:bg-secondary"><Icon name="ChevronsRight" className="mr-2 h-4 w-4"/>{t('Đến điều tra', 'Skip to investigation')}</Button>
+            {isChapter1 && <><Button onClick={skipCurrent} variant="outline" className="h-10 border-border px-3 text-xs font-semibold"><Icon name="SkipForward" className="mr-2 h-4 w-4"/>{visible < text.length ? t('Hiện hết', 'Show all') : t('Bỏ qua đoạn', 'Skip line')}</Button>
+            <Button onClick={() => { setAuto(false); setSkipOpen(true); }} variant="ghost" className="h-10 px-3 text-xs font-semibold text-primary hover:bg-secondary"><Icon name="ChevronsRight" className="mr-2 h-4 w-4"/>{t('Đến điều tra', 'Skip to investigation')}</Button></>}
           </div>
           <Button onClick={next} variant="ghost" className="h-11 px-4 font-semibold text-accent-foreground hover:bg-secondary">{save.scene_c === scenes.length - 1 ? t('Bắt đầu điều tra', 'Start investigation') : t('Tiếp tục', 'Continue')}<Icon name="ChevronRight" className="ml-2 h-4 w-4"/></Button>
         </div>
