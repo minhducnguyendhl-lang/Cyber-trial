@@ -2,7 +2,8 @@ import { useState, useRef, useId, useCallback } from 'react';
 import { sdk } from '@/services/sdk';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
-import ApperIcon from '@/components/ApperIcon';
+import * as Lucide from 'lucide-react';
+const Icon = ({ name, className, ...props }) => { const C = Lucide[name] || Lucide.Circle; return <C className={className} aria-hidden={props['aria-label'] ? undefined : true} {...props} />; };
 import { useIsMobile } from '@/hooks/useIsMobile';
 import { cn } from '@/lib/utils';
 
@@ -238,7 +239,7 @@ export default function FilePicker({
           )}
         >
           <div className="flex flex-col items-center text-center gap-1.5">
-            <ApperIcon
+            <Icon
               name={uploading ? 'Loader' : 'Upload'}
               size={isMobile ? 20 : 24}
               className={cn('text-muted-foreground', uploading && 'animate-spin')}
@@ -308,7 +309,7 @@ export default function FilePicker({
                   isMobile ? 'p-2.5' : 'p-2',
                 )}
               >
-                <ApperIcon name={getFileIcon(file._type)} size={16} className="shrink-0 text-muted-foreground" />
+                <Icon name={getFileIcon(file._type)} size={16} className="shrink-0 text-muted-foreground" />
                 <div className="flex-1 min-w-0">
                   <p className="text-sm truncate leading-tight">{file._name}</p>
                   {file._bytes > 0 && (
@@ -324,7 +325,7 @@ export default function FilePicker({
                         onClick={() => handlePreview(raw)}
                         aria-label={`Preview ${file._name}`}
                       >
-                        <ApperIcon name="Eye" size={14} />
+                        <Icon name="Eye" size={14} />
                       </Button>
                       <Button
                         type="button" variant="ghost"
@@ -332,7 +333,7 @@ export default function FilePicker({
                         onClick={() => handleDownload(raw)}
                         aria-label={`Download ${file._name}`}
                       >
-                        <ApperIcon name="Download" size={14} />
+                        <Icon name="Download" size={14} />
                       </Button>
                     </>
                   )}
@@ -344,7 +345,7 @@ export default function FilePicker({
                       disabled={disabled}
                       aria-label={`Remove ${file._name}`}
                     >
-                      <ApperIcon name="Trash2" size={14} />
+                      <Icon name="Trash2" size={14} />
                     </Button>
                   )}
                 </div>
